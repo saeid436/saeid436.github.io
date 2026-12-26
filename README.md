@@ -1,33 +1,29 @@
-# 🧑‍💼 Saeid's Portfolio Website
+# Saeid Moradi — Portfolio
 
-Welcome to the source code of my personal portfolio website: [saeid436.github.io](https://saeid436.github.io)
+A responsive engineering and research portfolio for Saeid Moradi. The redesigned site is plain HTML, CSS and JavaScript with no build step, and remains compatible with GitHub Pages.
 
-This single-page portfolio showcases my academic background, engineering experience, research interests, and projects in data science, machine learning, computer vision, and embedded systems.
+## Preview locally
 
----
+From the repository root:
 
-## 📌 Features
+```bash
+python -m http.server 8000
+```
 
-- Clean, mobile-friendly, responsive design
-- Downloadable resume in PDF format
-- Social media links (GitHub, LinkedIn)
-- Projects and academic highlights
-- Contact section for job or research opportunities
+Open http://localhost:8000 in a browser.
 
----
+## Main files
 
-## 🔗 Live Site
+- `index.html` — portfolio content, section layout and metadata
+- `css/portfolio.css` — responsive design and styling
+- `js/portfolio.js` — mobile navigation, project filters and current year
+- `images/` — existing project imagery
+- `favicon.ico` — existing favicon
 
-👉 [https://saeid436.github.io](https://saeid436.github.io)
+The older template files are retained so the redesign does not remove any previous assets. They are not loaded by the current page and the existing Gulp build is not required.
 
----
----
+## Deploy to GitHub Pages
 
-## 🔧 Technologies Used
+Review the local site and verify that the résumé link and newly added biographical details and benchmark notes are up to date. Commit the redesign on a branch and open a pull request to the repository's configured Pages publishing branch. Merging into a branch that GitHub Pages serves may update the live site automatically.
 
-- **HTML5**
-- **CSS3**
-- **JavaScript**
-- Hosted via **GitHub Pages**
-
----
+The original repository and license are preserved. No remote GitHub changes are required for local review.
