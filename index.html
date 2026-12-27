@@ -107,23 +107,26 @@
         <div class="projects-grid" id="project-grid">
           <article class="project-card feature-card" data-category="gpu">
             <div class="project-art gpu-art">
-              <div class="art-label">PARALLEL COMPUTING</div>
-              <div class="kernel-matrix" aria-hidden="true">
-                <div class="matrix-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="matrix-symbol">×</div>
-                <div class="matrix-grid second-matrix"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="matrix-symbol">=</div>
-                <div class="matrix-grid output-matrix"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="art-label">GPU PERFORMANCE ENGINEERING</div>
+              <div class="kernel-matrix">
+                <strong class="matrix-symbol">f(x) = x² + x + 1</strong>
               </div>
-              <div class="art-caption">CUDA kernels · GPU memory · Profiling</div>
+              <div class="art-caption">Kernel fusion · Grid tuning · Vectorized memory access</div>
             </div>
             <div class="project-body">
-              <p class="project-type">Performance engineering · Ongoing</p>
-              <h3>GPU kernel optimization</h3>
-              <p>Hands-on CUDA experiments with matrix multiplication, kernel fusion, memory coalescing and profiling to understand where GPU performance comes from.</p>
-              <div class="project-result"><strong>108.27 GB/s</strong><span>Effective bandwidth in a 1M-element fused-kernel experiment</span></div>
-              <ul class="tags"><li>CUDA C++</li><li>Nsight</li><li>Triton</li></ul>
-              <details class="case-study"><summary>Experiment notes</summary><div class="case-content"><p>Personal learning experiments; source code is not yet linked here. Tested vector operations, matrix multiplication and softmax; explored shared-memory tiling, streams and kernel fusion. Used Nsight Systems and Nsight Compute to profile bottlenecks.</p><p>The vector experiment measured 0.073888 ms kernel time and 0.758080 ms total GPU time. The bandwidth figure is based on effective throughput, not peak device bandwidth.</p></div></details>
+              <p class="project-type">CUDA performance engineering · 2026</p>
+              <h3>CUDA polynomial activation for PyTorch</h3>
+              <p>Designed and profiled custom CUDA kernels for PyTorch, comparing scalar and vectorized implementations with eager PyTorch, torch.compile and Triton.</p>
+              <div class="project-result"><strong>3.02× faster than PyTorch eager</strong><span>10.993 µs vs. 33.204 µs · 1M FP32 elements · RTX 5060 Laptop GPU</span></div>
+              <ul class="tags"><li>CUDA C++</li><li>PyTorch</li><li>Triton</li><li>Nsight Compute</li></ul>
+              <details class="case-study">
+                <summary>Experimental findings</summary>
+                <div class="case-content">
+                  <p>Evaluated 76 configurations across 532 timed batches and analyzed six Nsight Compute profiles. Grid-stride loops and grid capping reduced the grid size and executed warp instructions; float4 vectorization reduced executed global load and store instructions by approximately 75% in the profiled workload.</p>
+                  <p>All seven correctness tests passed on the target GPU. The repository includes reproducible benchmarks, raw measurements, profiling counters, and performance analysis. The reported speedup compares the best tested CUDA configuration with PyTorch eager in the same experiment.</p>
+                </div>
+              </details>
+              <a class="text-link project-link" href="https://github.com/saeid436/cuda-polynomial-activation" target="_blank" rel="noopener noreferrer">View project on GitHub</a>
             </div>
           </article>
           <article class="project-card feature-card" data-category="vision ml">
